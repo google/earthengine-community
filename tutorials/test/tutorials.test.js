@@ -68,6 +68,85 @@ var IPYNB_COPYRIGHT_REGEXP = /#\s*@title Copyright \d\d\d\d The Earth Engine Com
 // Finds image tags in HTML that contain absolute paths.
 var HTML_ABSOLUTE_PATHS_REGEXP = /\bsrc=['"]?.*?\/.*?['"]?/g;
 
+// Unquoted YAML indicators or sequences that break or misparse safe_load.
+var UNQUOTED_YAML_UNSAFE_RE =
+    /(?:^|\s)#|:(?:\s|$)|^(?:['"{&*!%@`|>#]|\[|[?-](?:\s|$))/;
+
+// Unquoted YAML 1.1 implicit non-string scalars (bool, null, number, date).
+var UNQUOTED_YAML_IMPLICIT_RE = new RegExp(
+    '^(?:true|false|yes|no|on|off|y|n|null|~|' +
+        '[+-]?(?:\\.[0-9]+|[0-9]+(?:\\.[0-9]*)?)(?:[eE][+-]?[0-9]+)?|' +
+        '[+-]?0x[0-9a-fA-F]+|[+-]?0o[0-7]+|' +
+        '[+-]?[0-9]+(?::[0-5]?[0-9])+(?:\\.[0-9]*)?|' +
+        '[+-]?\\.(?:inf|nan)|' +
+        '[0-9]{4}-[0-9]{2}-[0-9]{2})$',
+    'i');
+
+/**
+ * Validates and unwraps a single-line YAML scalar field.
+ * @param {string} raw Raw YAML scalar text after `key:`.
+ * @param {string} fieldName Field name for error messages.
+ * @return {string} Unwrapped scalar text.
+ */
+var unwrapYamlScalar = function(raw, fieldName) {
+  var value = raw.trim();
+  var first = value.charAt(0);
+  var i;
+  var esc;
+  var out = '';
+  if (first === '"') {
+    assert(
+        value.length >= 2 && value.charAt(value.length - 1) === '"',
+        fieldName + ' has unterminated double quotes: ' + value);
+    for (i = 1; i < value.length - 1; i++) {
+      if (value.charAt(i) === '\\') {
+        assert(
+            i + 1 < value.length - 1,
+            fieldName + ' has trailing escape in double quotes: ' + value);
+        esc = value.charAt(i + 1);
+        assert(
+            esc === '"' || esc === '\\' || esc === '/' || esc === ' ',
+            fieldName + ' has unsupported escape sequence \\' + esc +
+                ' in double quotes: ' + value);
+        out += esc;
+        i++;
+      } else {
+        assert(
+            value.charAt(i) !== '"',
+            fieldName + ' has unescaped double quote: ' + value);
+        out += value.charAt(i);
+      }
+    }
+    return out;
+  }
+  if (first === '\'') {
+    assert(
+        value.length >= 2 && value.charAt(value.length - 1) === '\'',
+        fieldName + ' has unterminated single quotes: ' + value);
+    for (i = 1; i < value.length - 1; i++) {
+      if (value.charAt(i) === '\'') {
+        assert(
+            i + 1 < value.length - 1 && value.charAt(i + 1) === '\'',
+            fieldName + ' has unescaped single quote: ' + value);
+        out += '\'';
+        i++;
+      } else {
+        out += value.charAt(i);
+      }
+    }
+    return out;
+  }
+  assert(
+      !UNQUOTED_YAML_UNSAFE_RE.test(value),
+      fieldName + ' must be quoted in YAML when containing ": ", trailing ' +
+          '":", " #", or leading YAML indicators: ' + value);
+  assert(
+      !UNQUOTED_YAML_IMPLICIT_RE.test(value),
+      fieldName + ' must be quoted in YAML to avoid non-string scalar ' +
+          'parsing: ' + value);
+  return value;
+};
+
 // Base path of tutorials (tutorials/).
 var tutorialsPath = path.join(__dirname, '..');
 
@@ -106,10 +185,10 @@ describe('tutorials /', function() {
           assert(
               MD_TUTORIAL_YAML_REGEXP.test(content),
               'yaml frontmatter missing or invalid');
-          var title = matches[1];
-          var description = matches[2];
+          var title = unwrapYamlScalar(matches[1], 'title');
+          var description = unwrapYamlScalar(matches[2], 'description');
           var author = matches[3];
-          var tags = matches[4];
+          var tags = unwrapYamlScalar(matches[4], 'tags');
           var datePublished = matches[5];
 
           assert(
@@ -177,6 +256,93 @@ describe('tutorials /', function() {
         } else if (filename.endsWith('.ipynb')) {
           testIpynb();
         }
+      });
+    });
+  });
+});
+
+describe('unwrapYamlScalar', function() {
+  it('accepts unquoted safe scalars', function() {
+    assert.strictEqual(
+        unwrapYamlScalar('Landsat Time Series', 'title'),
+        'Landsat Time Series');
+  });
+
+  it('unwraps double-quoted scalars and escapes', function() {
+    assert.strictEqual(
+        unwrapYamlScalar(
+            '"HISTARFM: \\"Gap-filled\\" imagery"', 'title'),
+        'HISTARFM: "Gap-filled" imagery');
+  });
+
+  it('unwraps single-quoted scalars and doubled apostrophes', function() {
+    assert.strictEqual(
+        unwrapYamlScalar('\'It\'\'s: ready.\'', 'description'),
+        'It\'s: ready.');
+  });
+
+  it('rejects unquoted YAML special sequences and indicators', function() {
+    var badInputs = [
+      'HISTARFM: How to work with gap-filled imagery',
+      'Trailing colon:',
+      'Landsat #8 tutorial',
+      '- leading dash',
+      '? leading question',
+      '> folded',
+      '[bracketed]',
+      '*alias',
+    ];
+    badInputs.forEach(function(input) {
+      assert.throws(function() {
+        unwrapYamlScalar(input, 'title');
+      });
+    });
+  });
+
+  it('rejects unquoted YAML implicit non-string scalars', function() {
+    var implicitScalars = [
+      'true',
+      'FALSE',
+      'yes',
+      'No',
+      'on',
+      'off',
+      'y',
+      'N',
+      'null',
+      '~',
+      '123',
+      '-4.5',
+      '10:30',
+      '2022-10-01',
+    ];
+    implicitScalars.forEach(function(input) {
+      assert.throws(function() {
+        unwrapYamlScalar(input, 'title');
+      });
+    });
+  });
+
+  it('accepts quoted YAML non-string scalar lookalikes', function() {
+    assert.strictEqual(unwrapYamlScalar('"true"', 'title'), 'true');
+    assert.strictEqual(unwrapYamlScalar('"123"', 'title'), '123');
+    assert.strictEqual(unwrapYamlScalar('\'10:30\'', 'title'), '10:30');
+  });
+
+  it('rejects malformed quoted scalars and unsupported escapes', function() {
+    var badQuoted = [
+      '"unterminated',
+      '"unescaped "inner" quote"',
+      '"trailing escape\\"',
+      '"bad\\pescape"',
+      '"line1\\nline2"',
+      '"\\u003a"',
+      '\'unterminated',
+      '\'unescaped \' quote\'',
+    ];
+    badQuoted.forEach(function(input) {
+      assert.throws(function() {
+        unwrapYamlScalar(input, 'title');
       });
     });
   });

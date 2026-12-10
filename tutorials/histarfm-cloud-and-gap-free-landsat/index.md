@@ -1,5 +1,5 @@
 ---
-title: HISTARFM: How to work with gap-filled imagery
+title: "HISTARFM: How to work with gap-filled imagery"
 description: Experiment with a collection of monthly Landsat gap-filled data from the HISTARFM data fusion system.
 author: EIzquierdo
 tags: gap-filled, landsat, modis, fusion, phenology, interpolation

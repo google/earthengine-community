@@ -1,0 +1,605 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.03913019734355,
+     35.22756208060441
+    ]
+   },
+   "properties": {
+    "case_id": 406195,
+    "label": 1,
+    "role": "positive"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.95802716550175,
+     36.462985188107275
+    ]
+   },
+   "properties": {
+    "case_id": 403513,
+    "label": 1,
+    "role": "positive"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -81.81697652416469,
+     35.38152877904886
+    ]
+   },
+   "properties": {
+    "case_id": 401676,
+    "label": 1,
+    "role": "positive"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.92127506959406,
+     36.47724729810586
+    ]
+   },
+   "properties": {
+    "case_id": 400479,
+    "label": 1,
+    "role": "positive"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -76.84389985894995,
+     35.498691997054465
+    ]
+   },
+   "properties": {
+    "case_id": 400762,
+    "label": 1,
+    "role": "positive"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.27922336750733,
+     36.439381303066874
+    ]
+   },
+   "properties": {
+    "case_id": 400482,
+    "label": 1,
+    "role": "positive"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.69060930753044,
+     35.216819910226455
+    ]
+   },
+   "properties": {
+    "case_id": 401322,
+    "label": 1,
+    "role": "positive"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.6213119506707,
+     36.32824404652404
+    ]
+   },
+   "properties": {
+    "case_id": 402248,
+    "label": 1,
+    "role": "positive"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.12472473033827,
+     35.83236969693675
+    ]
+   },
+   "properties": {
+    "case_id": 401120,
+    "label": 1,
+    "role": "positive"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -75.87832462679766,
+     36.23460162317811
+    ]
+   },
+   "properties": {
+    "case_id": 401125,
+    "label": 1,
+    "role": "positive"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.52742706554685,
+     36.47170288739726
+    ]
+   },
+   "properties": {
+    "case_id": 400485,
+    "label": 1,
+    "role": "positive"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.76352009475376,
+     34.32784955330923
+    ]
+   },
+   "properties": {
+    "case_id": 400460,
+    "label": 1,
+    "role": "positive"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -81.42464052281699,
+     35.35454172900611
+    ]
+   },
+   "properties": {
+    "case_id": 400777,
+    "label": 1,
+    "role": "positive"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.74953068840301,
+     35.813867426449214
+    ]
+   },
+   "properties": {
+    "case_id": 400051,
+    "label": 1,
+    "role": "positive"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.16009769873217,
+     36.441764128036624
+    ]
+   },
+   "properties": {
+    "case_id": 402162,
+    "label": 1,
+    "role": "positive"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.80285731836459,
+     35.51775178615252
+    ]
+   },
+   "properties": {
+    "case_id": 401551,
+    "label": 1,
+    "role": "positive"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.28835009705982,
+     35.75436009627062
+    ]
+   },
+   "properties": {
+    "case_id": 407368,
+    "label": 1,
+    "role": "positive"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.68878434848496,
+     35.41506203115086
+    ]
+   },
+   "properties": {
+    "case_id": 401392,
+    "label": 1,
+    "role": "positive"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.03708508900043,
+     36.07124515023903
+    ]
+   },
+   "properties": {
+    "case_id": 401848,
+    "label": 1,
+    "role": "positive"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.0831844426979,
+     36.246574318515115
+    ]
+   },
+   "properties": {
+    "case_id": 403560,
+    "label": 1,
+    "role": "positive"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.4801,
+     35.1044
+    ]
+   },
+   "properties": {
+    "label": 0,
+    "role": "negative_hard",
+    "chip_id": "C09853"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.1149,
+     35.0888
+    ]
+   },
+   "properties": {
+    "label": 0,
+    "role": "negative_hard",
+    "chip_id": "C26083"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.1906,
+     36.3402
+    ]
+   },
+   "properties": {
+    "label": 0,
+    "role": "negative_hard",
+    "chip_id": "C77757"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.9795,
+     35.6116
+    ]
+   },
+   "properties": {
+    "label": 0,
+    "role": "negative_hard",
+    "chip_id": "C58817"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.8336,
+     36.2773
+    ]
+   },
+   "properties": {
+    "label": 0,
+    "role": "negative_hard",
+    "chip_id": "C99396"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -82.2643,
+     35.3465
+    ]
+   },
+   "properties": {
+    "label": 0,
+    "role": "negative_hard",
+    "chip_id": "C60667"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.568,
+     36.3135
+    ]
+   },
+   "properties": {
+    "label": 0,
+    "role": "negative_hard",
+    "chip_id": "C01028"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.5731,
+     35.2337
+    ]
+   },
+   "properties": {
+    "label": 0,
+    "role": "negative_hard",
+    "chip_id": "C23894"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.9878,
+     36.2823
+    ]
+   },
+   "properties": {
+    "label": 0,
+    "role": "negative_hard",
+    "chip_id": "C26487"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.2342,
+     35.1825
+    ]
+   },
+   "properties": {
+    "label": 0,
+    "role": "negative_hard",
+    "chip_id": "C86587"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.3796,
+     35.0781
+    ]
+   },
+   "properties": {
+    "label": 0,
+    "role": "negative_hard",
+    "chip_id": "C98404"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.4451,
+     34.9242
+    ]
+   },
+   "properties": {
+    "label": 0,
+    "role": "negative_hard",
+    "chip_id": "C00998"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -82.0123,
+     35.3576
+    ]
+   },
+   "properties": {
+    "label": 0,
+    "role": "negative_hard",
+    "chip_id": "C01623"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.9658,
+     35.6024
+    ]
+   },
+   "properties": {
+    "label": 0,
+    "role": "negative_hard",
+    "chip_id": "C67572"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.4393,
+     36.3156
+    ]
+   },
+   "properties": {
+    "label": 0,
+    "role": "negative_hard",
+    "chip_id": "C53715"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.1602,
+     36.2713
+    ]
+   },
+   "properties": {
+    "label": 0,
+    "role": "negative_hard",
+    "chip_id": "C28444"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.5264,
+     35.2124
+    ]
+   },
+   "properties": {
+    "label": 0,
+    "role": "negative_hard",
+    "chip_id": "C54012"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.1754,
+     35.8673
+    ]
+   },
+   "properties": {
+    "label": 0,
+    "role": "negative_hard",
+    "chip_id": "C44979"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.5022,
+     35.0353
+    ]
+   },
+   "properties": {
+    "label": 0,
+    "role": "negative_hard",
+    "chip_id": "C82536"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.4027,
+     36.2242
+    ]
+   },
+   "properties": {
+    "label": 0,
+    "role": "negative_hard",
+    "chip_id": "C20231"
+   }
+  }
+ ]
+}

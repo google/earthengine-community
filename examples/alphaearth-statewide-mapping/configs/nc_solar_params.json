@@ -1,0 +1,377 @@
+{
+  "version": "1.3",
+  "date": "2026-12-12",
+  "feature": "utility_scale_solar",
+  "state": {
+    "name": "North Carolina",
+    "statefp": "37",
+    "states_fc": "TIGER/2018/States",
+    "counties_fc": "TIGER/2018/Counties"
+  },
+  "crs": "EPSG:5070",
+  "scale_m": 10,
+  "embedding": {
+    "collection": "GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL",
+    "bands": "A00..A63",
+    "n_bands": 64,
+    "unit_norm_tol": {
+      "median": 0.005,
+      "p99": 0.01,
+      "max": 0.02,
+      "note": "EE pyramids at 30 m are also renormalized; enforce native 10 m via explicit scale=10 crs=EPSG:5070"
+    }
+  },
+  "domain": {
+    "water_mask": {
+      "image_collection": "USGS/NLCD_RELEASES/2021_REL/NLCD",
+      "year": 2021,
+      "band": "landcover",
+      "exclude_values": [
+        11
+      ]
+    }
+  },
+  "reference": {
+    "name": "USPVDB",
+    "version": "4.0",
+    "doi": "10.5066/P9IA3TUS",
+    "source_url": "https://energy.usgs.gov/uspvdb/assets/data/uspvdbGeoJSON.zip",
+    "file": "uspvdb_v4_0_20260414.geojson",
+    "file_sha256": "c069d3aeab19bc6afdbe361426ebee0baec0c170c590fd1671255b9a1722b27a",
+    "nc_subset": "results/reference/uspvdb_v4_0_nc.geojson",
+    "nc_facilities": 760,
+    "positive_rule": "p_year <= Y - 1",
+    "excluded_rule": "p_year in {Y, Y + 1}, plus buffer",
+    "excluded_buffer_m": 100,
+    "edge_band_px": 1
+  },
+  "years": {
+    "test": 2024,
+    "dev": 2023,
+    "transfer": 2017,
+    "annual_series": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ]
+  },
+  "examples": {
+    "n_pos_grid": [
+      5,
+      10,
+      20,
+      50,
+      100
+    ],
+    "n_pos_hero": 20,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "positive_inner_buffer_m": [
+      -20,
+      -10
+    ],
+    "negative_min_dist_to_any_polygon_m": 100,
+    "negative_strata": {
+      "band": "NLCD 2021 landcover",
+      "order": [
+        "developed",
+        "forest",
+        "agriculture",
+        "wetlands",
+        "other"
+      ],
+      "classes": {
+        "developed": [
+          21,
+          22,
+          23,
+          24
+        ],
+        "forest": [
+          41,
+          42,
+          43
+        ],
+        "agriculture": [
+          81,
+          82
+        ],
+        "wetlands": [
+          90,
+          95
+        ],
+        "other": [
+          31,
+          52,
+          71
+        ]
+      }
+    },
+    "hard_negatives": {
+      "n": "same as n_pos",
+      "candidate_multiplier": 10,
+      "min_spacing_m": 500,
+      "min_dist_to_any_polygon_m": 100,
+      "variants": {
+        "hn_interp": {
+          "n_pos": [
+            20
+          ],
+          "seeds": "0-9",
+          "review": "blind aerial imagery review, keep first N not-solar"
+        },
+        "hn_ref": {
+          "n_pos": "all",
+          "review": "none, disclose"
+        }
+      }
+    },
+    "leakage_mask": {
+      "exclude_training_facility_polygons": true,
+      "negative_disc_m": 200
+    },
+    "random_negatives_pool": "offline uniform candidate pool in NC, >=100 m from any polygon, NLCD read in one EE call, round-robin per class with default_rng(seed)"
+  },
+  "classifiers": {
+    "centroid": {
+      "score": "dot(e, unit(mean(e_pos)))",
+      "threshold": "LOO midpoint if separable, else max Youden J"
+    },
+    "knn": {
+      "ee": "ee.Classifier.smileKNN",
+      "k": 3,
+      "metric": "EUCLIDEAN",
+      "decision": "score >= 2/3"
+    },
+    "rf": {
+      "ee": "ee.Classifier.smileRandomForest",
+      "numberOfTrees": 100,
+      "minLeafPopulation": 1,
+      "bagFraction": 0.5,
+      "seed": "run seed",
+      "output_mode": "PROBABILITY",
+      "decision": 0.5
+    },
+    "rf_s2": {
+      "base": "rf",
+      "features": [
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "collection": "COPERNICUS/S2_SR_HARMONIZED",
+      "cloud": "GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED cs_cdf >= 0.60",
+      "composite": "median",
+      "year": 2024
+    },
+    "pu_linear": {
+      "model": "sklearn.linear_model.LogisticRegression",
+      "C": 50.0,
+      "max_iter": 500,
+      "unlabeled_background_n": 2000,
+      "unlabeled_background_source": "uniform HT-weighted draw from POOL (no ref filtering)",
+      "round2_hard_neg_weight": 1.0,
+      "ee_eval": "emb.multiply(ee.Image.constant(w)).reduce('sum').add(b)",
+      "threshold_r1_prob": 0.5,
+      "threshold_r2_prob": 0.35,
+      "threshold_r2_logit": -0.6190392084062235,
+      "dev2023_median_f1": 0.63,
+      "primary_threshold_label_free_prob": 0.5,
+      "primary_threshold_label_free_logit": 0.0,
+      "secondary_threshold_dev2023_prob": 0.35,
+      "secondary_threshold_dev2023_logit": -0.6190392084062235,
+      "dev2023_median_f1_t050": 0.59,
+      "dev2023_median_f1_t035": 0.63
+    }
+  },
+  "preregistered": {
+    "hero_method_rule": "max median F1 on dev 2023, N=20, round 2, primary census. Prefer centroid if within 0.02",
+    "hero_seed_rule": "5th of 10 seeds ranked by F1 on 2024, N=20, round 2",
+    "mmu_px": 50,
+    "mmu_connectivity": 8,
+    "hero_method_locked": "pu_linear",
+    "hero_threshold_rule": "label-free prob >= 0.50 (logit >= 0.0) for hero map, hero seed choice, and headline; report dev-2023 prob >= 0.35 side by side"
+  },
+  "sweep_grid": {
+    "decimation": 3,
+    "rule": "floor(x/10) % 3 == 0 and floor(y/10) % 3 == 0 in EPSG:5070"
+  },
+  "score_histograms": {
+    "centroid": {
+      "bins": 800,
+      "min": -1,
+      "max": 1
+    },
+    "prob": {
+      "bins": 101,
+      "min": 0,
+      "max": 1
+    }
+  },
+  "sample": {
+    "seed": 20241,
+    "strata": {
+      "s1": {
+        "def": "map1 usp1",
+        "n": 100
+      },
+      "s2": {
+        "def": "map1 usp0",
+        "n": 200
+      },
+      "s3": {
+        "def": "map0 usp1",
+        "n": 150
+      },
+      "s4": {
+        "def": "map0 usp0 within 100 m of map1 or any polygon, or near-miss score",
+        "n": 300
+      },
+      "s5": {
+        "def": "map0 usp0 far",
+        "n": 150
+      },
+      "s6": {
+        "def": "excluded zone",
+        "n": 50
+      }
+    },
+    "near_buffer_m": 100,
+    "near_miss": {
+      "centroid_delta": 0.1,
+      "prob_min": 0.2
+    },
+    "label_all_points_blind": true,
+    "repeat_fraction": 0.1,
+    "ci": {
+      "primary": "jeffreys_mc",
+      "draws": 10000,
+      "seed": 0,
+      "secondary": "stehman_linearized"
+    },
+    "far_zone_assumption": "A0: no PV in s5, tested by s5 sample",
+    "chips": {
+      "naip_size_m": 120,
+      "s2_size_m": 500,
+      "montage": [
+        5,
+        5
+      ],
+      "shuffle": true
+    }
+  },
+  "objects": {
+    "detected_frac": 0.5,
+    "size_classes_ha": [
+      5,
+      20
+    ],
+    "component_match_buffer_m": 30,
+    "unmatched_top_k": 20,
+    "detected_any_hit_frac": 0.2,
+    "precision_at_k": [
+      200,
+      500
+    ],
+    "reviewer_seconds_per_candidate_assumption": 15
+  },
+  "change": {
+    "ref_new_p_year": [
+      2019,
+      2023
+    ],
+    "ref_persistent_max_p_year": 2016,
+    "excluded_p_year": [
+      2017,
+      2018,
+      2024,
+      2025
+    ]
+  },
+  "aois": {
+    "AOI_BEFORE_AFTER": [
+      -77.56,
+      36.44,
+      -77.45,
+      36.53
+    ],
+    "AOI_SMALL_FARMS": [
+      -77.83,
+      34.86,
+      -77.74,
+      34.95
+    ],
+    "AOI_FAILURE": "set after run"
+  },
+  "frozen_eval_frame": {
+    "years": [
+      2017,
+      2023,
+      2024
+    ],
+    "seed": 202400,
+    "split": "50/50 seeded hash into EVAL and POOL",
+    "total_n": 250000,
+    "strata": {
+      "F1": {
+        "def": "inside any USPVDB polygon (any year)",
+        "n": 40000
+      },
+      "F2": {
+        "def": "outside polygons, within 300 m of any polygon",
+        "n": 50000
+      },
+      "F3": {
+        "def": ">300 m, NLCD developed (21..24)",
+        "n": 30000
+      },
+      "F4": {
+        "def": ">300 m, NLCD forest (41..43)",
+        "n": 40000
+      },
+      "F5": {
+        "def": ">300 m, NLCD agriculture (81..82)",
+        "n": 40000
+      },
+      "F6": {
+        "def": ">300 m, NLCD wetlands (90,95)",
+        "n": 20000
+      },
+      "F7": {
+        "def": ">300 m, NLCD other (31,52,71)",
+        "n": 30000
+      }
+    },
+    "hn_sampling": "POOL false positives >100 m from any polygon, weighted proportional to w_k = N_k / n_k_pool, greedy 500 m spacing",
+    "s2_year": 2024,
+    "parity_check": {
+      "n_points": 1000,
+      "centroid_max_diff": 1e-05,
+      "knn_min_agree": 0.99,
+      "rf_min_r": 0.98,
+      "rf_min_agree": 0.98
+    }
+  }
+}

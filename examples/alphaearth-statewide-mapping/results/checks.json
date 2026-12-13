@@ -1,0 +1,92 @@
+{
+  "2017_10m": {
+    "max_abs_dev": 0.005068695774306464,
+    "mean_norm": 1.0000886908030764,
+    "median_abs_dev": 0.0013144865451266696,
+    "n": 300,
+    "p99_abs_dev": 0.004323932671154607
+  },
+  "2023_10m": {
+    "max_abs_dev": 0.005863575004039223,
+    "mean_norm": 0.9999013867039062,
+    "median_abs_dev": 0.00140450209922649,
+    "n": 300,
+    "p99_abs_dev": 0.0048309406755596696
+  },
+  "2024_10m": {
+    "max_abs_dev": 0.005358232419875764,
+    "mean_norm": 1.000145484889413,
+    "median_abs_dev": 0.0014299352741180549,
+    "n": 300,
+    "p99_abs_dev": 0.005012435877121302
+  },
+  "2024_30m": {
+    "max_abs_dev": 0.006563321224185792,
+    "mean_norm": 1.000086367185357,
+    "median_abs_dev": 0.0013063351179737337,
+    "n": 300,
+    "p99_abs_dev": 0.004881253935295038
+  },
+  "attribution": "The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and Google DeepMind. License: CC BY 4.0.",
+  "embedding_dataset_version": "1.0",
+  "nlcd_2021_id": "USGS/NLCD_RELEASES/2021_REL/NLCD/2021",
+  "parity_2023_1000pt": {
+    "embedding_cog_vs_ee": {
+      "exact_match_frac_lt_1e5": 1.0,
+      "max_abs_diff": 4.433430594863452e-08,
+      "median_abs_diff": 4.846744450226481e-09,
+      "median_cosine": 0.9999999999999989,
+      "n_points": 1000,
+      "note": "EE sample_points snaps to EPSG:5070 10 m pixel centers while COG reads native UTM 10 m cells; near pixel borders the nearest cell can differ by 1 pixel.",
+      "p05_cosine": 0.9999999999999984,
+      "p95_abs_diff": 1.18705136553654e-08
+    },
+    "models_offline_vs_ee": {
+      "centroid": {
+        "binary_agreement": 1.0,
+        "cog_vs_ee_binary_agreement": 1.0,
+        "f1_diff": 0.0,
+        "max_score_diff": 6.661338147750939e-16,
+        "mean_score_diff": 1.1207701433590956e-16,
+        "n_points": 1000,
+        "score_pearson_r": 0.9999999999999996,
+        "threshold": 0.7272978804077811,
+        "unweighted_f1_ee": 0.926829268292683,
+        "unweighted_f1_offline": 0.926829268292683
+      },
+      "knn": {
+        "binary_agreement": 1.0,
+        "cog_vs_ee_binary_agreement": 1.0,
+        "f1_diff": 0.0,
+        "max_score_diff": 0.0,
+        "mean_score_diff": 0.0,
+        "n_points": 1000,
+        "score_pearson_r": 1.0,
+        "threshold": 0.66,
+        "unweighted_f1_ee": 0.8699472759226714,
+        "unweighted_f1_offline": 0.8699472759226714
+      },
+      "rf": {
+        "binary_agreement": 0.951,
+        "cog_vs_ee_binary_agreement": 0.951,
+        "f1_diff": -0.0207230546407573,
+        "max_score_diff": 0.19777674909409465,
+        "mean_score_diff": 0.05569977522550454,
+        "n_points": 1000,
+        "score_pearson_r": 0.9789991880440242,
+        "threshold": 0.5,
+        "unweighted_f1_ee": 0.8830111902339777,
+        "unweighted_f1_offline": 0.8622881355932204
+      }
+    },
+    "wall_s": 40.4
+  },
+  "pu_linear_parity_2024_1000pt": {
+    "binary_agreement_035": 1.0,
+    "binary_agreement_050": 1.0,
+    "max_score_diff": 0.03582126624073134,
+    "median_score_diff": 7.728152267433286e-09,
+    "n_points": 1000,
+    "score_pearson_r": 0.9999945246911418
+  }
+}

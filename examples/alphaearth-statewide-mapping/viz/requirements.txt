@@ -1,0 +1,10 @@
+# Figure toolchain (all permissive licenses: PSF/BSD/MIT/Apache-2.0).
+matplotlib==3.11.2
+numpy==2.5.5
+pillow==13.0.0
+pyshp==3.1.11
+shapely==2.2.0
+pyproj==3.8.0
+earthengine-api==1.7.56
+imageio==2.38.2
+pytest==9.2.0

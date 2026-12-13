@@ -1,0 +1,62 @@
+{
+  "crs": "EPSG:4326",
+  "aois": {
+    "AOI_SMALL_FARMS": {
+      "county": "Duplin",
+      "bbox": [
+        -77.82,
+        34.88,
+        -77.765,
+        34.925
+      ],
+      "original_bbox": [
+        -77.83,
+        34.86,
+        -77.74,
+        34.95
+      ],
+      "figure": "F1 inset / F2 panels B-D",
+      "rule": "Densest window of small utility-scale arrays (3.5 to 9 ha); tightened to 5 km for 10 m detail."
+    },
+    "AOI_CHANGE_CATAWBA": {
+      "county": "Catawba",
+      "bbox": [
+        -81.195,
+        35.575,
+        -81.135,
+        35.625
+      ],
+      "figure": "F4 change + GIF",
+      "rule": "Largest detected 2019-2023 fixed-tilt new build (in_train=False, 112.0 ha, built 2021, 94% mapped in 2024, absent in 2017)."
+    },
+    "AOI_BEFORE_AFTER": {
+      "county": "Northampton",
+      "bbox": [
+        -77.56,
+        36.44,
+        -77.45,
+        36.53
+      ],
+      "figure": "F7 Panel A (omission / subtype gap)",
+      "rule": "Two largest NC single-axis tracker arrays built 2018-2019 (245 and 221 ha) missed beside a detected 11.4 ha fixed-tilt array."
+    },
+    "AOI_FAILURE": {
+      "county": "Hyde County",
+      "geoid": "37095",
+      "component_id": "C0351",
+      "area_ha": 5.43,
+      "centroid": [
+        -76.1331,
+        35.5797
+      ],
+      "bbox": [
+        -76.15,
+        35.565,
+        -76.115,
+        35.595
+      ],
+      "figure": "F7 Panel B (commission / false alarm)",
+      "rule": "Largest unmatched component confirmed not-solar on blind imagery review (drained dark organic-soil agricultural field with parallel ditches)."
+    }
+  }
+}

@@ -23,7 +23,7 @@ limitations under the License.
 
 _This tutorial is part of a series of tutorials on the Satellite Embedding dataset, see also
 [Unsupervised Classification](/earth-engine/tutorials/community/satellite-embedding-02-unsupervised-classification),
-[Supervised Classification](/earth-engine/tutorials/community/satellite-embedding-03-supervised-classification), [Regression](/earth-engine/tutorials/community/satellite-embedding-04-regression) and [Similarity Search](/earth-engine/tutorials/community/satellite-embedding-05-similarity-search)._
+[Supervised Classification](/earth-engine/tutorials/community/satellite-embedding-03-supervised-classification), [Regression](/earth-engine/tutorials/community/satellite-embedding-04-regression), and [Similarity Search](/earth-engine/tutorials/community/satellite-embedding-05-similarity-search)._
 
 Google’s AlphaEarth Foundations is a geospatial embedding model trained on a variety of Earth observation (EO) datasets. The model has been run on annual time-series of images and the resulting embeddings are available as an analysis-ready dataset in Earth Engine. This dataset enables users to build any number of fine-tuning applications or other tasks without running computationally expensive deep learning models. The result is a general-purpose dataset that can be used for a number of different downstream tasks, such as
 
@@ -115,7 +115,7 @@ Map.addLayer(embeddingsImage.clip(geometry), visParams, 'Embeddings Image');
 ```
 
 ![](3.jpg){: width=512px}<br>
-_Figure: RGB Visualization of 3 axes of the embedding space_
+_Figure: RGB visualization of three axes of the embedding space_
 
 An alternative way to visualize this information is by using it to group pixels with similar embeddings and use these groupings to understand how the model has learnt the spatial and temporal variability of a landscape.
 
@@ -153,12 +153,12 @@ var getClusters = function(nClusters) {
 
 We can now cluster the larger embedding image to see groups of pixels having similar embeddings. Before we do that, it is important to understand that the model has captured the full temporal trajectory of each pixel for the year - that means if two pixels have similar spectral values in all images but at different times - they can be separated.
 
-Below is a visualization of our area of interest as captured by cloud-masked Sentinel-2 images for the year 2024. Remember that all the images (along with images from Sentinel-2, Landsat 8/9 and many more sensors) have been used to learn the final embeddings.
+Below is a visualization of our area of interest as captured by cloud-masked Sentinel-2 images for the year 2024. Remember that all the images (along with images from Sentinel-2, Landsat 8/9, and many more sensors) have been used to learn the final embeddings.
 
 ![](5.gif){: width=512px}<br>
 _Figure: Sentinel-2 annual time-series for our region_
 
-Let’s visualize the Satellite Embedding images by segmenting the landscape into 3 clusters,
+Let’s visualize the Satellite Embedding images by segmenting the landscape into three clusters:
 
 ```js
 var cluster3 = getClusters(3);
@@ -170,7 +170,7 @@ _Figure: Satellite Embedding image with 3 clusters_
 
 You will notice that the resulting clusters have very clean boundaries. This is because the embeddings inherently include spatial context - pixels within the same object would be expected to have relatively similar embedding vectors. Also, one of the clusters includes areas with seasonal water around the main reservoir. This is due to the temporal context that is captured in the embedding vector that allows us to detect such pixels with similar temporal patterns.
 
-Let’s see if we can further refine the clusters by grouping the pixels into 5 clusters.
+Let’s see if we can further refine the clusters by grouping the pixels into five clusters.
 
 ```js
 var cluster5 = getClusters(5);

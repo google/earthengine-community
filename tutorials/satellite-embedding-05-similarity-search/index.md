@@ -23,7 +23,7 @@ limitations under the License.
 
 _This tutorial is part of a series of tutorials on the Satellite Embedding dataset, see also
 [Introduction](/earth-engine/tutorials/community/satellite-embedding-01-introduction),
-[Unsupervised Classification](/earth-engine/tutorials/community/satellite-embedding-02-unsupervised-classification), [Supervised Classification](/earth-engine/tutorials/community/satellite-embedding-03-supervised-classification) and [Regression](/earth-engine/tutorials/community/satellite-embedding-04-regression)._
+[Unsupervised Classification](/earth-engine/tutorials/community/satellite-embedding-02-unsupervised-classification), [Supervised Classification](/earth-engine/tutorials/community/satellite-embedding-03-supervised-classification), and [Regression](/earth-engine/tutorials/community/satellite-embedding-04-regression)._
 
 Embeddings present a unique opportunity to find similar locations and features using Earth observation data. By comparing the embedding vector of a reference location with the embedding vectors for all other pixels of an embedding image, we can find locations that exhibit similar properties as the reference location. In practice, this allows us to easily find objects or particular types of sites in our region of interest.
 
@@ -75,7 +75,7 @@ Back in the main Code Editor window, add points at few more representative locat
 ![](4.jpg)<br>
 _Figure: Adding more reference locations_
 
-For this tutorial, we have selected 3 reference locations. These will be used to extract the embedding vectors from Satellite Embedding images.
+For this tutorial, we have selected three reference locations. These will be used to extract the embedding vectors from Satellite Embedding images.
 
 ## Select a time period
 
@@ -91,7 +91,7 @@ Note: The Satellite Embedding images are derived from public domain earth observ
 
 ## Filter and mosaic the Satellite Embedding dataset
 
-We load the Satellite Embedding dataset, filter for images for the chosen year and create a mosaic.
+We load the Satellite Embedding dataset, filter for images for the chosen year, and create a mosaic.
 
 ```js
 var embeddings = ee.ImageCollection('GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL');
@@ -103,7 +103,7 @@ var mosaic = embeddings
 
 ## Extract the embedding vector from the samples
 
-We sample the mosaic at the reference locations to get the embedding vector associated with these points. We also need to select the scale at which we want to extract and compare the embedding vector. A very practical property of the embeddings in Satellite Embedding is that they have been designed to be linearly composable, which means they can be aggregated or pyramided while retaining distance relationships and interpreted meaning. If we take a spatial average over 2x2 pixels, the result represents the embedding of a larger lower-resolution pixel. The native resolution for Satellite Embedding is 10 m and for identifying small objects like grain silos, this will be a good scale to use. But if you are looking to find objects or sites which are larger, you may use a larger value (i.e., 20 m, 1000 m) to match objects at coarser scales.
+We sample the mosaic at the reference locations to get the embedding vector associated with these points. We also need to select the scale at which we want to extract and compare the embedding vector. A very practical property of the embeddings in Satellite Embedding is that they have been designed to be linearly composable, which means they can be aggregated or pyramided while retaining distance relationships and interpreted meaning. If we take a spatial average over 2x2 pixels, the result represents the embedding of a larger lower-resolution pixel. The native resolution for Satellite Embedding is 10 m and for identifying small objects like grain silos, this will be a good scale to use. But if you are looking to find objects or sites which are larger, you may use a larger value (for example, 20 m or 1000 m) to match objects at coarser scales.
 
 ```js
 // Choose the scale
@@ -121,7 +121,7 @@ var sampleEmbeddings = mosaic.sampleRegions({
 
 Calculating the [dot product](https://en.wikipedia.org/wiki/Dot_product) between two embedding vectors allows us to calculate their similarity. The dot product reduces the magnitude of two vectors and the angle between them to a single number – and in our case, embedding vectors are unit-length, the result is just the angle between the vectors.
 
-We can just multiply two 64D, unit-length embedding vectors and sum the products to get the cosine of the angle between the vectors (aka the "dot product"). We compute 1 image per reference location and take the mean of the result to get an image with pixel values of the dot product.
+We can just multiply two 64D, unit-length embedding vectors and sum the products to get the cosine of the angle between the vectors (aka the "dot product"). We compute one image per reference location and take the mean of the result to get an image with pixel values of the dot product.
 
 ```js
 // We compute the dot product between two embedding vectors
